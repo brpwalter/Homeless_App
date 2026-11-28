@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#121212">
+
+    <!-- Filter-Leiste -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="8dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnAlle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Alle"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnDusche"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🚿 Dusche/WC"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnEssen"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🍲 Essen"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnSchlafplatz"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🛏️ Schlafplatz"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnSteckdose"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔌 Strom/Wasser"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnArzt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🩺 Arzt"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnBibliothek"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📚 WLAN &amp; Bibliothek"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnWaerme"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="☕ Wärmestube"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnBeratung"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🏢 Beratung &amp; Arbeit" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Offline-Kompass & Nächstes-Ziel-Anzeige -->
+    <LinearLayout
+        android:id="@+id/zielLeiste"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#1E1E1E"
+        android:padding="12dp">
+
+        <!-- Live-Richtungspfeil (dreht sich mit dem Handy-Kompass) -->
+        <TextView
+            android:id="@+id/txtKompassPfeil"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:text="▲"
+            android:textSize="32sp"
+            android:textColor="#00E676"
+            android:layout_marginEnd="12dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtZielName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Wähle eine Kategorie oder tippe auf einen Marker"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/txtZielInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="GPS-Standort wird ermittelt..."
+                android:textColor="#B0BEC5"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- OpenStreetMap Kartenansicht -->
+    <org.osmdroid.views.MapView
+        android:id="@+id/map"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>
