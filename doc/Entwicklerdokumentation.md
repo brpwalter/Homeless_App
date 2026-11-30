@@ -43,7 +43,18 @@ Die App folgt der klassischen **MVC / Clean Architecture** (Modell-Ansatz für A
 
 ---
 
-## 4. Adaption für andere Städte
+## 4. Datenmanagement & Offline-Strategie (POIs)
+
+### Aktueller Stand (MVP)
+- Die Hilfsorte sind aktuell als kuratierte Auswahl in `NuernbergDatenbank.java` **hartcodiert**. Dies garantiert, dass die App absolut zuverlässig **100 % offline** ohne jegliche Internetverbindung oder Serverabhängigkeit funktioniert.
+
+### Zukünftige Erweiterung (Produktion)
+- **Vollständigkeit**: Für den produktiven Einsatz sollte die Datenbank so erweitert werden, dass sämtliche relevanten Hilfsangebote und Notunterkünfte lückenlos erfasst sind, damit Hilfsbedürftige immer eine breite Auswahl an Optionen in ihrer Nähe finden.
+- **WLAN-Synchronisation**: Ein künftiges Feature könnte vorsehen, dass beim Erreichen einer aktiven Internetverbindung / eines öffentlichen WLANs im Hintergrund eine aktualisierte JSON-Datenbank von einem Server geladen und lokal in einer Room-Datenbank gespeichert wird, um die POIs automatisch aktuell zu halten.
+
+---
+
+## 5. Adaption für andere Städte
 Die App kann mit minimalem Aufwand auf andere Städte (z. B. München, Berlin, Hamburg) angepasst werden:
 1. **POIs anpassen (`NuernbergDatenbank.java`)**:
    - Ersetzen oder erweitern Sie die Liste der Hilfsorte (`HilfeOrt`) in `NuernbergDatenbank.java` mit den entsprechenden Einrichtungen der neuen Zielstadt (Wärmestuben, Notübernachtungen, Essensausgaben, Ärzte, Bibliotheken).
@@ -55,7 +66,7 @@ Die App kann mit minimalem Aufwand auf andere Städte (z. B. München, Berlin, H
 
 ---
 
-## 5. Erweiterung auf andere Betriebssysteme (z. B. iOS)
+## 6. Erweiterung auf andere Betriebssysteme (z. B. iOS)
 Die App kann auf andere Plattformen (wie iOS oder Flutter/KMP) wie folgt portiert werden:
 - **Kotlin Multiplatform (KMP) / Compose Multiplatform**:
   - Die Datenmodelle (`HilfeOrt`) und Datenbank-Logik können direkt in ein gemeinsames KMP-Modul (`commonMain`) extrahiert werden.
