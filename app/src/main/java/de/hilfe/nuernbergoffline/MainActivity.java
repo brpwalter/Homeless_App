@@ -34,11 +34,13 @@ import org.osmdroid.views.overlay.Polyline;
 import org.osmdroid.views.overlay.mylocation.GpsMyLocationProvider;
 import org.osmdroid.views.overlay.mylocation.MyLocationNewOverlay;
 import org.osmdroid.tileprovider.tilesource.XYTileSource;
+import org.json.JSONException;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.io.File;
+import java.io.IOException;
 
 import de.hilfe.nuernbergoffline.data.NuernbergDatenbank;
 import de.hilfe.nuernbergoffline.model.HilfeOrt;
@@ -117,7 +119,11 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
         aktiviereGps();
 
         // Daten laden
-        alleOrte = NuernbergDatenbank.getAlleOrte();
+        try {
+            alleOrte = NuernbergDatenbank.getAlleOrte(this);
+        } catch (IOException | JSONException e) {
+            throw new IllegalStateException("Die gebündelten Ortsdaten konnten nicht geladen werden.", e);
+        }
         zeigeOrteAufKarte(null);
 
         // Filter-Buttons: Zeigen Kategorie und wählen sofort den NÄCHSTEN Ort aus

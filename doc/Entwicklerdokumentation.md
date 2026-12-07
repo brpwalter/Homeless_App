@@ -5,7 +5,7 @@ Die App folgt der klassischen **MVC / Clean Architecture** (Modell-Ansatz für A
 - **Model** (`de.hilfe.nuernbergoffline.model`): 
   - `HilfeOrt.java`: Datenmodell für Hilfsangebote mit Kategorien (`DUSCHE`, `ESSEN`, `SCHLAFPLATZ`, `STECKDOSE`, `ARZT`, `BIBLIOTHEK_WLAN`, `WAERMESTUBE`, `BERATUNG_ARBEIT`) und Koordinaten (Lat/Lon).
 - **Datenbank / Repository** (`de.hilfe.nuernbergoffline.data`):
-  - `NuernbergDatenbank.java`: Statische Bereitstellung lokaler POIs für Nürnberg (100% offline-fähig).
+  - `NuernbergDatenbank.java`: Liest lokale POIs aus der mit der App gebündelten `app/src/main/assets/orte.json` (offline-fähig).
 - **View & Controller** (`de.hilfe.nuernbergoffline`):
   - `MainActivity.java`: Verwaltet die `osmdroid`-Karte, den Hardware-Kompass (SensorManager für Beschleunigungs- und Magnetfeldsensor) sowie die GPS-Standortbestimmung (LocationManager / MyLocationNewOverlay).
 
@@ -46,7 +46,7 @@ Die App folgt der klassischen **MVC / Clean Architecture** (Modell-Ansatz für A
 ## 4. Datenmanagement & Offline-Strategie (POIs)
 
 ### Aktueller Stand (MVP)
-- Die Hilfsorte sind aktuell als kuratierte Auswahl in `NuernbergDatenbank.java` **hartcodiert**. Dies garantiert, dass die App absolut zuverlässig **100 % offline** ohne jegliche Internetverbindung oder Serverabhängigkeit funktioniert.
+- Die Hilfsorte liegen als kuratierte Auswahl in `app/src/main/assets/orte.json` und werden aus dem installierten App-Paket geladen. Dafür ist weder eine Internetverbindung noch ein Server erforderlich.
 
 ### Zukünftige Erweiterung (Produktion)
 - **Vollständigkeit**: Für den produktiven Einsatz sollte die Datenbank so erweitert werden, dass sämtliche relevanten Hilfsangebote und Notunterkünfte lückenlos erfasst sind, damit Hilfsbedürftige immer eine breite Auswahl an Optionen in ihrer Nähe finden.
@@ -56,8 +56,8 @@ Die App folgt der klassischen **MVC / Clean Architecture** (Modell-Ansatz für A
 
 ## 5. Adaption für andere Städte
 Die App kann mit minimalem Aufwand auf andere Städte (z. B. München, Berlin, Hamburg) angepasst werden:
-1. **POIs anpassen (`NuernbergDatenbank.java`)**:
-   - Ersetzen oder erweitern Sie die Liste der Hilfsorte (`HilfeOrt`) in `NuernbergDatenbank.java` mit den entsprechenden Einrichtungen der neuen Zielstadt (Wärmestuben, Notübernachtungen, Essensausgaben, Ärzte, Bibliotheken).
+1. **POIs anpassen (`app/src/main/assets/orte.json`)**:
+   - Ersetzen oder erweitern Sie die Orte als JSON-Objekte mit Name, Kategorie, Koordinaten und Beschreibung. Die Kategorie muss einem Wert aus `HilfeOrt.Kategorie` entsprechen.
 2. **Startzentrum anpassen (`MainActivity.java`)**:
    - Ändern Sie den Fallback-Startpunkt (`aktuellerStandort`) auf das Stadtzentrum / den Hauptbahnhof der neuen Stadt:
      ```java

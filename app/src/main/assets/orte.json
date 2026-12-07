@@ -1,0 +1,79 @@
+[
+  {
+    "name": "Ökumenische Wärmestube",
+    "kategorie": "ESSEN",
+    "lat": 49.4468,
+    "lon": 11.0772,
+    "beschreibung": "Köhnstr. 3 | Günstige/kostenlose Mahlzeiten, Aufenthalt, Duschen & Wäsche."
+  },
+  {
+    "name": "Duschen & Waschmöglichkeit (Wärmestube)",
+    "kategorie": "DUSCHE",
+    "lat": 49.4468,
+    "lon": 11.0772,
+    "beschreibung": "Köhnstr. 3 | Kostenlose Duschen & Hygieneartikel."
+  },
+  {
+    "name": "Caritas-Straßenambulanz Franz von Assisi",
+    "kategorie": "ARZT",
+    "lat": 49.4375,
+    "lon": 11.0894,
+    "beschreibung": "Straßburger Str. 14 | Medizinische Hilfe auch ohne Krankenversicherung + Tagestreff."
+  },
+  {
+    "name": "Bramwell-Booth-Haus (Notübernachtung Männer)",
+    "kategorie": "SCHLAFPLATZ",
+    "lat": 49.4491,
+    "lon": 11.0617,
+    "beschreibung": "Gostenhofer Hauptstr. 53 | Notübernachtung für Männer."
+  },
+  {
+    "name": "Domus Misericordiae (Notübernachtung Frauen)",
+    "kategorie": "SCHLAFPLATZ",
+    "lat": 49.4628,
+    "lon": 11.0815,
+    "beschreibung": "Pirckheimerstr. 12 | Notübernachtung für Frauen."
+  },
+  {
+    "name": "Hauptbahnhof Nürnberg (Wartebereich / WC)",
+    "kategorie": "STECKDOSE",
+    "lat": 49.4458,
+    "lon": 11.0822,
+    "beschreibung": "Bahnhofsplatz 9 | Steckdosen in Wartebereichen & Sanitäranlagen."
+  },
+  {
+    "name": "Trinkwasserbrunnen Lorenzkirche / Zentrum",
+    "kategorie": "STECKDOSE",
+    "lat": 49.4511,
+    "lon": 11.0781,
+    "beschreibung": "Lorenzer Platz | Kostenloses Trinkwasser (saisonal April–Oktober)."
+  },
+  {
+    "name": "Stadtbibliothek Zentrum",
+    "kategorie": "BIBLIOTHEK_WLAN",
+    "lat": 49.4532,
+    "lon": 11.0825,
+    "beschreibung": "Gewerbemuseumsplatz 4 | Kostenloses WLAN, ruhiger Aufenthalt, Internet-PCs, Bücher & Zeitschriften."
+  },
+  {
+    "name": "Tagestreff & Kälteschutz (Wärmestube)",
+    "kategorie": "WAERMESTUBE",
+    "lat": 49.4468,
+    "lon": 11.0772,
+    "beschreibung": "Köhnstr. 3 | Aufenthaltsraum, Schutz vor Kälte im Winter, Kaffee & soziale Beratung."
+  },
+  {
+    "name": "Agentur für Arbeit Nürnberg",
+    "kategorie": "BERATUNG_ARBEIT",
+    "lat": 49.4402,
+    "lon": 11.0876,
+    "beschreibung": "Scharrerstr. 1 | Arbeitsvermittlung, Bürgergeld-Informationen & Beratung."
+  },
+  {
+    "name": "Caritas Beratungsstelle für Wohnungslose",
+    "kategorie": "BERATUNG_ARBEIT",
+    "lat": 49.4380,
+    "lon": 11.0890,
+    "beschreibung": "Straßburger Str. 12 | Sozialberatung, Postadresse einrichten & Unterstützung."
+  }
+]
